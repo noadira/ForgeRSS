@@ -68,11 +68,7 @@ jobs:
         env:
           MAX_ARTICLES: ${{ github.event.inputs.max_articles || env.MAX_ARTICLES }}
         run: |
-          if [ "${{ github.event.inputs.full_refresh }}" = "true" ]; then
-            python scripts/run_all.py --full --max $MAX_ARTICLES --exclude-docs
-          else
-            python scripts/run_all.py --max $MAX_ARTICLES --exclude-docs
-          fi
+          python scripts/run_single.py xiaoyuzhou --max $MAX_ARTICLES
 
       - name: Validate feeds
         run: python scripts/validate_feeds.py
