@@ -248,18 +248,10 @@ class XiaoyuzhouPodcastGenerator(BaseFeedGenerator):
 
         # Audio URL
         audio_url = ""
-       self.logger.info(
-    f"DEBUG episode {ep_id} keys: {list(ep.keys())}"
-)
-self.logger.info(
-    f"DEBUG episode media fields: "
-    f"{json.dumps({k: v for k, v in ep.items() if any(
-        x in k.lower() for x in ['audio', 'media', 'enclosure', 'sound', 'play']
-    )}, ensure_ascii=False)[:5000]}"
-)
         enclosure = ep.get("enclosure") or {}
         if isinstance(enclosure, dict):
             audio_url = enclosure.get("url") or ""
+
         if not audio_url:
             media = ep.get("media") or {}
             if isinstance(media, dict):
